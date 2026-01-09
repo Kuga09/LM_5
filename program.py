@@ -6,6 +6,7 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error
 
 
 # Загрузка данных
@@ -29,7 +30,7 @@ preprocessor = ColumnTransformer(
 # Модель
 model = Pipeline(steps=[
     ("preprocessor", preprocessor),
-    ("regressor", RandomForestRegressor(n_estimators=10, random_state=42))
+    ("regressor", RandomForestRegressor(n_estimators=50, random_state=42))
 ])
 
 # Обучение и предсказание
@@ -44,3 +45,12 @@ plt.title("Сравнение предсказаний и реальных зн�
 plt.ylabel("Цена")
 plt.legend()
 plt.show()
+
+mse = mean_squared_error(y_test, y_pred) 
+rmse = np.sqrt(mse) 
+print("Среднеквадратичное отклонение (RMSE):", rmse)
+
+y_medium = np.full((200, 1), 324348)
+mse = mean_squared_error(y_test, y_medium) 
+rmse = np.sqrt(mse) 
+print("Среднеквадратичное отклонение (RMSE):", rmse)
